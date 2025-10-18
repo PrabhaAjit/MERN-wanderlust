@@ -21,6 +21,7 @@ router.post('/', authMiddleware, createPostHandler);
 
 // Get all posts
 router.get('/', cacheHandler(REDIS_KEYS.ALL_POSTS), getAllPostsHandler);
+//router.get('/', getAllPostsHandler);
 
 // Route to get featured posts
 router.get('/featured', cacheHandler(REDIS_KEYS.FEATURED_POSTS), getFeaturedPostsHandler);

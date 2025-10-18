@@ -66,6 +66,7 @@ export const createPostHandler = async (req: Request, res: Response) => {
 export const getAllPostsHandler = async (req: Request, res: Response) => {
   try {
     const posts = await Post.find();
+
     await storeDataInCache(REDIS_KEYS.ALL_POSTS, posts);
     return res.status(HTTP_STATUS.OK).json(posts);
   } catch (err: any) {
